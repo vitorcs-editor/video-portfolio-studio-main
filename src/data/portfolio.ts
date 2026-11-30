@@ -10,6 +10,8 @@ export interface Client {
   name: string;
   logo: string;
   niche: VideoCategory;
+  /** Oculto do site: os vídeos continuam salvos aqui, mas não aparecem. */
+  hidden?: boolean;
 }
 
 export interface Video {
@@ -22,17 +24,17 @@ export interface Video {
   horizontal?: boolean;
 }
 
-export const clients: Client[] = [
+const allClients: Client[] = [
   { id: "1pra1_ads", name: "1pra1.bet", niche: "ads", logo: "/icons/1pra1.png" },
   { id: "1pra1_social", name: "1pra1.bet", niche: "social", logo: "/icons/1pra1.png" },
   { id: "1pra1_motion", name: "1pra1.bet", niche: "motion", logo: "/icons/1pra1.png" },
   { id: "projeto_draft", name: "Projeto Draft", niche: "social", logo: "/icons/projeto-draft.webp" },
   { id: "cruzeiro_basquete", name: "Cruzeiro Basquete", niche: "social", logo: "/icons/cruzeiro-basquete.webp" },
   { id: "fenix_vsl", name: "Group Phoenix", niche: "vsl", logo: "/icons/groupphoenix.png" },
-  { id: "fenix_ads", name: "Group Phoenix", niche: "ads", logo: "/icons/groupphoenix.png" },
+  { id: "fenix_ads", name: "Group Phoenix", niche: "ads", logo: "/icons/groupphoenix.png", hidden: true },
 ];
 
-export const videos: Video[] = [
+const allVideos: Video[] = [
   // 1pra1 — Ads
   { clientId: "1pra1_ads", driveId: "1pHYw6MhIjLjMQ7r1eh_IUTCIREgz0n5c" },
   { clientId: "1pra1_ads", driveId: "1ELf7fu0qj4_xHcOJo72rK3rANx8h5wtY" },
@@ -95,6 +97,11 @@ export const videos: Video[] = [
   { clientId: "fenix_vsl", driveId: "17xlLvnC6nxgJPbOWgaQzG7MGxoO-V-Qo", horizontal: true },
   { clientId: "fenix_vsl", driveId: "1ajRCjQIdHr6go0QiNggCx9XpU2qdRqtI", horizontal: true },
 ];
+
+// Só o que aparece no site (sem clientes ocultos)
+export const clients = allClients.filter((c) => !c.hidden);
+const visibleIds = new Set(clients.map((c) => c.id));
+export const videos = allVideos.filter((v) => visibleIds.has(v.clientId));
 
 export const clientById = (id: string) => clients.find((c) => c.id === id);
 
