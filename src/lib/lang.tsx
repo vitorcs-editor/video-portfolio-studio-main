@@ -19,12 +19,13 @@ interface T {
   hero: {
     role: string; available: string; viewWork: string; highlights: string; prev: string; next: string;
     headline: string; headlineAccent: string; pitch: string; ctaNote: string; clients: string;
-    stack: { label: string; title: string; categories: { ia: string; edicao: string; motion: string; analise: string; design: string; }; };
+    toolsLabel: string;
     stats: { label: string; items: { value: string; label: string; }[]; };
   };
   portfolio: {
     label: string; title: string; titleAccent: string; description: string;
-    allClients: string; yourBrand: string; empty: string;
+    allClients: string; allFormats: string; videosCount: string; filterLabel: string;
+    yourBrand: string; yourBrandCta: string; prev: string; next: string;
     categories: Record<VideoCategory, string>;
   };
   services: { label: string; title: string; titleAccent: string; cta: string; items: Service[]; };
@@ -66,11 +67,7 @@ const PT_BR: T = {
     pitch: "Sou o Vitor, editor de vídeo há mais de 4 anos. Edito ads, reels e VSLs para marcas como 1pra1.bet, Group Phoenix e Cruzeiro Basquete.",
     ctaNote: "Resposta em até 24h",
     clients: "Clientes",
-    stack: {
-      label: "Ferramentas & IA",
-      title: "Stack de produção.",
-      categories: { ia: "IA", edicao: "Edição", motion: "Motion", analise: "Análise", design: "Design" },
-    },
+    toolsLabel: "Ferramentas & IA",
     stats: {
       label: "Números",
       items: [
@@ -88,7 +85,12 @@ const PT_BR: T = {
     description: "Ads, reels, VSLs e motion feitos para clientes reais. Toque em qualquer vídeo para assistir.",
     allClients: "Todos",
     yourBrand: "Pode ser você",
-    empty: "Nenhum projeto nesta categoria",
+    yourBrandCta: "Pedir orçamento",
+    allFormats: "Todos os formatos",
+    videosCount: "vídeos no portfólio",
+    filterLabel: "Filtrar por cliente",
+    prev: "Vídeos anteriores",
+    next: "Próximos vídeos",
     categories: { igaming: "iGaming", vsl: "VSL", motion: "Motion & IA", ads: "Ads & Performance", social: "Social Media" },
   },
   services: {
@@ -188,11 +190,7 @@ const EN_US: T = {
     pitch: "I'm Vitor, a video editor for over 4 years. I edit ads, reels and VSLs for brands like 1pra1.bet, Group Phoenix and Cruzeiro Basquete.",
     ctaNote: "Reply within 24h",
     clients: "Clients",
-    stack: {
-      label: "Tools & AI",
-      title: "Production stack.",
-      categories: { ia: "AI", edicao: "Editing", motion: "Motion", analise: "Analytics", design: "Design" },
-    },
+    toolsLabel: "Tools & AI",
     stats: {
       label: "Numbers",
       items: [
@@ -210,7 +208,12 @@ const EN_US: T = {
     description: "Ads, reels, VSLs and motion made for real clients. Tap any video to watch it.",
     allClients: "All",
     yourBrand: "This could be you",
-    empty: "No projects in this category",
+    yourBrandCta: "Get a quote",
+    allFormats: "All formats",
+    videosCount: "videos in the portfolio",
+    filterLabel: "Filter by client",
+    prev: "Previous videos",
+    next: "Next videos",
     categories: { igaming: "iGaming", vsl: "VSL", motion: "Motion & AI", ads: "Ads & Performance", social: "Social Media" },
   },
   services: {
@@ -310,11 +313,7 @@ const ES: T = {
     pitch: "Soy Vitor, editor de video desde hace más de 4 años. Edito ads, reels y VSLs para marcas como 1pra1.bet, Group Phoenix y Cruzeiro Basquete.",
     ctaNote: "Respuesta en menos de 24h",
     clients: "Clientes",
-    stack: {
-      label: "Herramientas e IA",
-      title: "Stack de producción.",
-      categories: { ia: "IA", edicao: "Edición", motion: "Motion", analise: "Análisis", design: "Diseño" },
-    },
+    toolsLabel: "Herramientas e IA",
     stats: {
       label: "Números",
       items: [
@@ -332,7 +331,12 @@ const ES: T = {
     description: "Ads, reels, VSLs y motion hechos para clientes reales. Toca cualquier video para verlo.",
     allClients: "Todos",
     yourBrand: "Puedes ser tú",
-    empty: "No hay proyectos en esta categoría",
+    yourBrandCta: "Pedir presupuesto",
+    allFormats: "Todos los formatos",
+    videosCount: "videos en el portafolio",
+    filterLabel: "Filtrar por cliente",
+    prev: "Videos anteriores",
+    next: "Siguientes videos",
     categories: { igaming: "iGaming", vsl: "VSL", motion: "Motion & IA", ads: "Ads & Performance", social: "Social Media" },
   },
   services: {

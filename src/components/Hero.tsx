@@ -186,25 +186,7 @@ const Hero = ({ ready = true }: { ready?: boolean }) => {
   });
 
   return (
-    <section className="relative overflow-hidden pt-24">
-      {/* Brilho e piso em perspectiva atrás da vitrine */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-[55%] h-[520px] w-[1100px] max-w-[160vw] -translate-x-1/2 blur-xl"
-        style={{ background: "radial-gradient(closest-side, hsl(var(--primary) / 0.26), transparent)" }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -inset-x-[10%] bottom-0 h-[34%] origin-bottom [transform:perspective(600px)_rotateX(60deg)]"
-        style={{
-          backgroundImage:
-            "linear-gradient(hsl(var(--primary) / 0.16) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary) / 0.16) 1px, transparent 1px)",
-          backgroundSize: "70px 70px",
-          maskImage: "linear-gradient(transparent, black 70%)",
-          WebkitMaskImage: "linear-gradient(transparent, black 70%)",
-        }}
-      />
-
+    <section className="relative overflow-hidden pt-28 sm:pt-32">
       <div className="container relative flex flex-col items-center text-center">
         <motion.span {...reveal(0.05)} className="eyebrow">
           <span className="h-2 w-2 rounded-full bg-live shadow-[0_0_0_4px_hsl(var(--live)/0.15)]" />
@@ -212,7 +194,7 @@ const Hero = ({ ready = true }: { ready?: boolean }) => {
           <span className="hidden sm:inline">· {t.hero.ctaNote}</span>
         </motion.span>
 
-        <h1 className="mt-6 max-w-5xl text-balance text-[clamp(2.6rem,5.6vw,4.75rem)] font-semibold leading-[1] tracking-[-0.05em]">
+        <h1 className="heading-xl mt-7">
           <SplitReveal
             trigger="load"
             play={ready}
@@ -239,7 +221,7 @@ const Hero = ({ ready = true }: { ready?: boolean }) => {
         {/* Números */}
         <motion.dl
           {...reveal(0.7)}
-          className="mt-8 grid w-full max-w-4xl grid-cols-2 gap-y-6 border-t border-white/10 pb-8 pt-6 sm:grid-cols-4 sm:pb-10"
+          className="mt-12 grid w-full max-w-5xl grid-cols-2 gap-y-6 border-t border-white/10 pb-2 pt-6 sm:grid-cols-4"
         >
           {t.hero.stats.items.map((stat) => (
             <div key={stat.label} className="flex flex-col items-center gap-1">

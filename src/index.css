@@ -10,17 +10,17 @@
 @tailwind utilities;
 
 /*
- * Visual "premium tech": fundo petróleo quase preto, luz ciano em movimento,
- * superfícies de vidro e o ciano da marca como único destaque.
+ * Fundo quase preto e neutro, superfícies discretas e o ciano da marca como
+ * único destaque: a cor da página vem dos vídeos.
  */
 @layer base {
   :root {
-    --background: 193 100% 5%;
+    --background: 200 16% 4%;
     --accent: 193 99% 33%;
-    --surface: 198 50% 8%;
-    --line: 195 30% 18%;
-    --foreground: 192 30% 95%;
-    --muted: 194 14% 60%;
+    --surface: 200 10% 9%;
+    --line: 200 8% 18%;
+    --foreground: 195 12% 96%;
+    --muted: 200 6% 62%;
     --primary: 191 100% 47%;
     --primary-soft: 190 100% 68%;
     --rec: 0 85% 60%;
@@ -80,6 +80,14 @@
     font-size: clamp(2.5rem, 5.2vw, 4.5rem);
     line-height: 1;
     letter-spacing: -0.045em;
+  }
+
+  /* Título de destaque (topo e portfólio) */
+  .heading-xl {
+    @apply font-semibold text-balance;
+    font-size: clamp(2.6rem, 8vw, 7.25rem);
+    line-height: 0.96;
+    letter-spacing: -0.055em;
   }
 
   /* Texto em degradê branco → ciano */

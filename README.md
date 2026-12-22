@@ -23,7 +23,7 @@ npm run preview  # serve o build de produção
 | Vídeos e clientes do portfólio | `src/data/portfolio.ts` |
 | Todos os textos do site (PT-BR, EN, ES) | `src/lib/lang.tsx` |
 | WhatsApp e URL do site | `src/lib/contact.ts` |
-| Seções da página | `src/components/` (Hero, Clients, Portfolio, Services, About, Stack, Contact, Footer) |
+| Seções da página | `src/components/` (Hero, Clients, Portfolio, Services, About, Contact, Footer) |
 | Cores, fontes e tema | `src/index.css` (variáveis de cor) e `tailwind.config.ts` (fontes) |
 | Imagens, logos e thumbnails | `public/` |
 
@@ -37,7 +37,7 @@ npm run preview  # serve o build de produção
 { clientId: "fenix_ads", driveId: "ID_DO_ARQUIVO" },
 ```
 
-A thumbnail vem do próprio Drive. Para usar uma imagem sua, coloque o arquivo em `public/thumbs/` (de preferência em WebP) e informe `thumbnail: "/thumbs/nome.webp"`. Vídeos são verticais (9:16) por padrão; para um vídeo horizontal, adicione `horizontal: true`.
+Para dar nome ao card, adicione `title: "Nome do vídeo"`. Para mostrar a duração, adicione `duration:` com o tempo em segundos (ex.: `duration: 27`). A thumbnail vem do próprio Drive. Para usar uma imagem sua, coloque o arquivo em `public/thumbs/` (de preferência em WebP) e informe `thumbnail: "/thumbs/nome.webp"`. Vídeos são verticais (9:16) por padrão; para um vídeo horizontal, adicione `horizontal: true`.
 
 Para um cliente novo, adicione-o em `clients` no mesmo arquivo, com o logo em `public/icons/`.
 

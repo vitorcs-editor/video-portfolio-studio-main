@@ -15,7 +15,7 @@ const Contact = () => {
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[900px] max-w-[180%] -translate-x-1/2 -translate-y-1/3"
-            style={{ background: "radial-gradient(closest-side, hsl(var(--primary) / 0.35), transparent)" }}
+            style={{ background: "radial-gradient(closest-side, hsl(var(--primary) / 0.18), transparent)" }}
           />
           <span className="eyebrow relative">
             <span className="h-2 w-2 rounded-full bg-live" />

@@ -7,11 +7,9 @@ import Contact from "@/components/Contact";
 import Portfolio from "@/components/Portfolio";
 import Services from "@/components/Services";
 import About from "@/components/About";
-import Stack from "@/components/Stack";
 import BudgetModal from "@/components/BudgetModal";
 import Footer from "@/components/Footer";
 import GlobalBackground from "@/components/GlobalBackground";
-import KineticBand from "@/components/KineticBand";
 import Intro, { shouldPlayIntro } from "@/components/Intro";
 import ScrollProgress from "@/components/common/ScrollProgress";
 import { useLang } from "@/lib/lang";
@@ -88,10 +86,8 @@ const Index = () => {
           <Hero ready={revealed} />
           <Clients />
           <Portfolio />
-          <KineticBand />
           <Services />
           <About />
-          <Stack />
           <Contact />
         </main>
         <div className="relative z-10">

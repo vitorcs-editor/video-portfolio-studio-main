@@ -3,6 +3,11 @@ import { useLang } from "@/lib/lang";
 import SectionHeader from "./common/SectionHeader";
 import { fadeUp, stagger, item } from "./common/motion";
 
+const TOOLS = [
+  "Premiere Pro", "After Effects", "CapCut", "Higgsfield AI", "ElevenLabs",
+  "Claude / ChatGPT", "YouTube Studio", "Meta Business Suite", "Canva Pro",
+];
+
 const About = () => {
   const { t } = useLang();
 
@@ -54,6 +59,15 @@ const About = () => {
                   </motion.li>
                 ))}
               </motion.ol>
+            </motion.div>
+
+            <motion.div {...fadeUp} className="mt-10">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{t.hero.toolsLabel}</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {TOOLS.map((tool) => (
+                  <li key={tool} className="rounded-full border border-white/10 px-3.5 py-1.5 text-sm text-foreground/80">{tool}</li>
+                ))}
+              </ul>
             </motion.div>
           </div>
         </div>
