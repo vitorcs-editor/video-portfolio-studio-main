@@ -46,9 +46,9 @@ const Portfolio = () => {
   return (
     <section id="portfolio" className="relative scroll-mt-24 py-14 sm:py-20">
       <div className="container">
-        <motion.h2 {...fadeUp} className="heading-xl mb-12 text-center font-bold uppercase sm:mb-16">
+        <motion.h2 {...fadeUp} className="heading-xl mb-12 text-center sm:mb-14">
           {t.portfolio.title}
-          <span className="text-gradient block">{t.portfolio.titleAccent}</span>
+          <span className="text-gradient mx-auto block w-fit pb-[0.12em]">{t.portfolio.titleAccent}</span>
         </motion.h2>
 
         <div className="-mx-5 mb-6 flex overflow-x-auto px-5 scrollbar-hide sm:mx-0 sm:px-0">
