@@ -80,8 +80,8 @@ const PT_BR: T = {
   },
   portfolio: {
     label: "Portfólio",
-    title: "Já passou ",
-    titleAccent: "pelo meu corte.",
+    title: "Trabalhos ",
+    titleAccent: "selecionados.",
     description: "Toque em qualquer vídeo para assistir.",
     allClients: "Todos",
     yourBrand: "Pode ser você",
@@ -203,8 +203,8 @@ const EN_US: T = {
   },
   portfolio: {
     label: "Portfolio",
-    title: "They made ",
-    titleAccent: "my cut.",
+    title: "Selected ",
+    titleAccent: "work.",
     description: "Tap any video to watch it.",
     allClients: "All",
     yourBrand: "This could be you",
@@ -326,8 +326,8 @@ const ES: T = {
   },
   portfolio: {
     label: "Portafolio",
-    title: "Ya pasó ",
-    titleAccent: "por mi corte.",
+    title: "Trabajos ",
+    titleAccent: "seleccionados.",
     description: "Toca cualquier video para verlo.",
     allClients: "Todos",
     yourBrand: "Puedes ser tú",
