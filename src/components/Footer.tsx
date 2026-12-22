@@ -39,16 +39,11 @@ const Footer = () => {
         </div>
       </div>
 
-      <div className="container flex items-center justify-between border-t border-white/5 py-6">
-        <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-          © {new Date().getFullYear()} · {t.footer.rights}
-        </p>
-        <a
-          href="#"
-          className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground transition-colors hover:text-primary"
-        >
+      <div className="container flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/5 py-6 text-xs text-muted-foreground">
+        <p>© {new Date().getFullYear()} Vitor Carvalho. {t.footer.rights}</p>
+        <a href="#" className="flex items-center gap-1.5 transition-colors hover:text-primary">
           {t.navbar.backToTop}
-          <ArrowUp size={12} />
+          <ArrowUp size={13} />
         </a>
       </div>
     </footer>

@@ -1,97 +1,43 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<title>OG Image — Vitor Carvalho</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<meta charset="utf-8" />
+<title>Imagem de compartilhamento — 1200×630</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { background: #02121a; }
-  /* Frame com o tamanho EXATO de uma og:image (1200x630). */
-  .frame {
-    width: 1200px;
-    height: 630px;
-    position: relative;
-    overflow: hidden;
-    background:
-      radial-gradient(900px 600px at 80% 10%, rgba(0,194,240,0.18), transparent 60%),
-      radial-gradient(700px 500px at 10% 95%, rgba(0,120,160,0.16), transparent 60%),
-      #02121a;
-    font-family: 'Inter', sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 0 56px;
+  @font-face { font-family: Geist; font-weight: 600; src: url("../node_modules/@fontsource/geist-sans/files/geist-sans-latin-600-normal.woff2"); }
+  @font-face { font-family: Geist; font-weight: 400; src: url("../node_modules/@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2"); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 50px 72px; color: #f4f6f6; font-family: Geist, sans-serif;
+    background: radial-gradient(760px 420px at 50% -8%, hsl(191 100% 47% / 0.24), transparent), hsl(193 100% 5%);
   }
-  /* Linha decorativa sutil no topo */
-  .frame::before {
-    content: "";
-    position: absolute; top: 0; left: 0; right: 0; height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(0,194,240,0.5), transparent);
-  }
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 28px;
-    border: 1px solid rgba(0,194,240,0.35);
-    background: rgba(0,194,240,0.06);
-    border-radius: 999px;
-    color: #2fd0f5;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    margin-bottom: 38px;
-  }
-  .name {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 86px;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .name .white { color: #ffffff; }
-  .name .cyan  { color: #00c2f0; text-shadow: 0 0 60px rgba(0,194,240,0.55); }
-  .headline {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 40px;
-    color: #ffffff;
-    margin-top: 34px;
-    letter-spacing: -0.01em;
-  }
-  .sub {
-    font-size: 22px;
-    color: rgba(255,255,255,0.55);
-    margin-top: 16px;
-    font-weight: 400;
-    max-width: 760px;
-  }
-  .domain {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: #2fd0f5;
-    font-size: 18px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-  }
+  .topo { display: flex; align-items: center; gap: 20px; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; }
+  .topo svg { height: 44px; }
+  .topo span { margin-left: auto; font-size: 25px; font-weight: 400; letter-spacing: 0; color: #9da3a5; }
+  h1 { font-size: 116px; font-weight: 600; line-height: 1; letter-spacing: -0.055em; white-space: nowrap; }
+  h1 b { display: block; width: max-content; padding: 0 0.06em 0.12em 0; font-weight: 600; color: transparent; background: linear-gradient(90deg, #fff, hsl(190 100% 68%) 45%, hsl(191 100% 47%)); -webkit-background-clip: text; background-clip: text; }
+  .marcas { display: flex; align-items: center; justify-content: space-between; padding-top: 36px; border-top: 1px solid rgb(255 255 255 / 0.14); }
+  .marcas div { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
 </style>
 </head>
 <body>
-  <div class="frame">
-    <div class="badge">✦ EDIÇÃO DE VÍDEO &nbsp;•&nbsp; IGAMING &nbsp;•&nbsp; VSL &nbsp;•&nbsp; ADS</div>
-    <div class="name"><span class="white">VITOR </span><span class="cyan">CARVALHO</span></div>
-    <div class="headline">Edição que prende. Resultado que converte.</div>
-    <div class="sub">Editor de vídeo sênior — iGaming, VSL e redes sociais.</div>
-    <div class="domain">www.vitorcs.com.br</div>
+  <div class="topo">
+    <svg viewBox="0 0 120 64" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 12 12 L 34 52 L 56 12" stroke="#fff" />
+      <path d="M 104 17 A 21 21 0 1 0 104 47" stroke="hsl(191 100% 47%)" />
+    </svg>
+    Vitor Carvalho
+    <span>Editor de vídeo</span>
+  </div>
+  <h1>Do material bruto<b>ao vídeo que vende.</b></h1>
+  <div class="marcas">
+    <img src="../public/icons/nestle-professional.webp" height="66" alt="" />
+    <div><img src="../public/icons/bb-seguros.webp" height="54" alt="" />BB Seguros</div>
+    <img src="../public/icons/koin-logo.png" height="46" alt="" />
+    <div><img src="../public/icons/1pra1.png" height="50" alt="" />1pra1.bet</div>
+    <img src="../public/icons/draft-logo.png" height="34" alt="" />
   </div>
 </body>
 </html>

@@ -54,7 +54,7 @@ const Index = () => {
         <meta property="og:description" content={t.seo.description} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={SITE_URL} />
-        <meta property="og:image" content={`${SITE_URL}/og-image.png`} />
+        <meta property="og:image" content={`${SITE_URL}/og-image.png?v=2`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <link rel="canonical" href={SITE_URL} />
@@ -67,7 +67,7 @@ const Index = () => {
             jobTitle: "Editor de Vídeo",
             description: t.seo.description,
             url: SITE_URL,
-            image: `${SITE_URL}/og-image.png`,
+            image: `${SITE_URL}/og-image.png?v=2`,
             email: "vitorcarvalhods.edicao@gmail.com",
             sameAs: [
               "https://www.instagram.com/vitorcarvalhods/",
@@ -85,9 +85,9 @@ const Index = () => {
         <main className="relative z-10">
           <Hero ready={revealed} />
           <Clients />
+          <About />
           <Portfolio />
           <Services />
-          <About />
           <Contact />
         </main>
         <div className="relative z-10">

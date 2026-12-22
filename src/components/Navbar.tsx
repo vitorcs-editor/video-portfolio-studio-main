@@ -99,9 +99,9 @@ const Navbar = ({ onOpenBudget }: { onOpenBudget?: () => void }) => {
   }, []);
 
   const navLinks = [
+    { href: "#sobre", label: t.navbar.about },
     { href: "#portfolio", label: t.navbar.projects },
     { href: "#servicos", label: t.navbar.services },
-    { href: "#sobre", label: t.navbar.about },
   ];
 
   const handleMobileNav = (href: string) => {
@@ -112,9 +112,9 @@ const Navbar = ({ onOpenBudget }: { onOpenBudget?: () => void }) => {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 sm:pt-5">
+      <header className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 sm:px-8 sm:pt-5 lg:px-12">
         <div
-          className={`flex w-full max-w-5xl items-center justify-between gap-4 rounded-full py-2 pl-5 pr-2 transition-[background-color,box-shadow] duration-500 ${
+          className={`flex w-full max-w-[1240px] items-center justify-between gap-4 rounded-full py-2 pl-5 pr-2 transition-[background-color,box-shadow] duration-500 ${
             isScrolled || isMobileMenuOpen
               ? "glass bg-background/60 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.6)]"
               : "border border-transparent"

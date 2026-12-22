@@ -150,11 +150,18 @@ export interface Brand {
 
 export const videoCategory = (video: Video) => clientById(video.clientId)?.niche ?? "ads";
 
-// Um painel por marca (junta "1pra1_ads", "1pra1_social"...), da que tem mais
-// vídeos para a que tem menos. O mesmo arquivo em duas categorias conta uma vez.
+// Ordem das marcas no site; as que não estiverem aqui vão para o fim
+const BRAND_ORDER = ["BB Seguros", "Koin", "1pra1.bet", "Group Phoenix", "Nestlé Professional", "Cruzeiro Basquete", "Projeto Draft"];
+const brandRank = (name: string) => (BRAND_ORDER.includes(name) ? BRAND_ORDER.indexOf(name) : BRAND_ORDER.length);
+
+// Um painel por marca (junta "1pra1_ads", "1pra1_social"...). O mesmo arquivo em
+// duas categorias conta uma vez.
 export const brands: Brand[] = [...new Set(clients.map((c) => c.name))]
   .map((name) => {
-    const own = videos.filter((v) => clientById(v.clientId)?.name === name);
+    // Vídeos com título abrem o painel; os sem título vão para o fim
+    const own = videos
+      .filter((v) => clientById(v.clientId)?.name === name)
+      .sort((a, b) => Number(!a.title) - Number(!b.title));
     return {
       name,
       logo: clients.find((c) => c.name === name)?.logo ?? "",
@@ -164,7 +171,7 @@ export const brands: Brand[] = [...new Set(clients.map((c) => c.name))]
     };
   })
   .filter((brand) => brand.videos.length > 0)
-  .sort((a, b) => b.videos.length - a.videos.length);
+  .sort((a, b) => brandRank(a.name) - brandRank(b.name));
 
 const uniqueByFile = (list: Video[]) => list.filter((v, i) => list.findIndex((o) => o.driveId === v.driveId) === i);
 

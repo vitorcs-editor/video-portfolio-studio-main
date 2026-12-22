@@ -8,6 +8,8 @@ interface VideoRailProps {
   header: ReactNode;
   videos: Video[];
   brandName: string;
+  /** Mostra a categoria acima do título (marcas com mais de um formato). */
+  showCategory?: boolean;
   /** Trilho mais baixo, para painéis que dividem a linha. */
   compact?: boolean;
   onOpen: (video: Video) => void;
@@ -17,7 +19,7 @@ const formatDuration = (seconds: number) => `${Math.floor(seconds / 60)}:${Strin
 
 // Trilho horizontal de vídeos com setas e barra de posição. Verticais ocupam a
 // altura toda; horizontais entram empilhados, dois por coluna.
-const VideoRail = ({ header, videos, brandName, compact = false, onOpen }: VideoRailProps) => {
+const VideoRail = ({ header, videos, brandName, showCategory = false, compact = false, onOpen }: VideoRailProps) => {
   const { t } = useLang();
   const track = useRef<HTMLUListElement>(null);
   const [pos, setPos] = useState({ start: 0, size: 1 });
@@ -46,7 +48,7 @@ const VideoRail = ({ header, videos, brandName, compact = false, onOpen }: Video
     "glass flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:border-primary/60 hover:text-primary disabled:pointer-events-none disabled:opacity-30";
 
   return (
-    <div className={`flex min-w-0 flex-col gap-4 [--h:400px] ${compact ? "" : "lg:[--h:460px] xl:[--h:540px]"}`}>
+    <div className={`flex min-w-0 flex-col gap-4 [--h:400px] ${compact ? "" : "lg:[--h:460px] xl:[--h:490px]"}`}>
       <div className="flex items-center justify-between sm:min-h-10 gap-4">
         {header}
         {scrollable && (
@@ -98,8 +100,11 @@ const VideoRail = ({ header, videos, brandName, compact = false, onOpen }: Video
                   </span>
                 )}
                 <span className="absolute inset-x-4 bottom-4">
-                  <span className="mb-1 block text-[11px] font-medium text-white/65">{brandName}</span>
-                  <span className="line-clamp-2 text-lg font-semibold leading-tight tracking-[-0.02em] text-white">{video.title ?? category}</span>
+                  {showCategory && video.title && <span className="mb-1 block text-xs font-medium text-white/70">{category}</span>}
+                  {/* Sem título e com um formato só, a categoria já está no topo do painel */}
+                  {(video.title || showCategory) && (
+                    <span className="line-clamp-2 text-xl font-semibold leading-tight tracking-[-0.03em] text-white">{video.title ?? category}</span>
+                  )}
                 </span>
               </button>
             </li>

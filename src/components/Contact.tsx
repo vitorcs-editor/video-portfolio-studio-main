@@ -9,20 +9,16 @@ const Contact = () => {
   const { t } = useLang();
 
   return (
-    <section id="contato" className="relative scroll-mt-24 py-20 sm:py-28">
+    <section id="contato" className="relative scroll-mt-24 py-14 sm:py-20">
       <div className="container">
-        <motion.div {...fadeUp} className="glass relative overflow-hidden rounded-[36px] px-6 py-20 text-center sm:px-12 sm:py-28">
+        <motion.div {...fadeUp} className="glass relative overflow-hidden rounded-[36px] px-6 py-16 text-center sm:px-12 sm:py-24">
           <div
             aria-hidden
             className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[900px] max-w-[180%] -translate-x-1/2 -translate-y-1/3"
-            style={{ background: "radial-gradient(closest-side, hsl(var(--primary) / 0.18), transparent)" }}
+            style={{ background: "radial-gradient(closest-side, hsl(var(--primary) / 0.35), transparent)" }}
           />
-          <span className="eyebrow relative">
-            <span className="h-2 w-2 rounded-full bg-live" />
-            {t.hero.available}
-          </span>
-          <h2 className="relative mx-auto mt-7 max-w-3xl text-[clamp(2.75rem,7vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.05em]">
-            {t.contact.title} <span className="text-gradient">{t.contact.titleAccent}</span>
+          <h2 className="relative mx-auto max-w-4xl text-balance text-[clamp(2.75rem,7vw,5.75rem)] font-semibold leading-[0.98] tracking-[-0.05em]">
+            {t.contact.title}<span className="text-gradient block pb-[0.08em]">{t.contact.titleAccent}</span>
           </h2>
           <p className="relative mx-auto mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
             {t.contact.description}

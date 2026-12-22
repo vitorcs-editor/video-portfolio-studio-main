@@ -20,20 +20,20 @@ const BrandPanel = ({ brand, compact = false, onOpen }: BrandPanelProps) => {
 
   // Luz da cor da marca, vinda do canto de baixo do painel
   const tint = {
-    backgroundImage: `radial-gradient(90% 120% at 0% 100%, hsl(${brand.color} / 0.14), transparent 60%)`,
+    backgroundImage: `radial-gradient(90% 120% at 0% 100%, hsl(${brand.color} / 0.2), transparent 60%)`,
   };
   const panel = "min-w-0 rounded-[28px] border border-white/10 bg-surface/60 p-5 sm:p-6";
 
   const identity = (
-    <div className="flex min-w-0 items-center gap-3.5">
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-background/60">
+    <div className={`flex min-w-0 items-center gap-3.5 ${compact ? "min-h-[62px]" : ""}`}>
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/10 bg-background/60">
         <img src={brand.logo} alt="" className="h-8 w-8 object-contain" />
       </span>
       <div className="min-w-0">
-        <h3 className="truncate text-2xl font-semibold tracking-tight">{brand.name}</h3>
         {brand.categories.length === 1 && (
-          <p className="truncate text-sm text-muted-foreground">{t.portfolio.categories[brand.categories[0]]}</p>
+          <p className="truncate text-sm font-medium" style={{ color: `color-mix(in srgb, hsl(${brand.color}) 50%, white)` }}>{t.portfolio.categories[brand.categories[0]]}</p>
         )}
+        <h3 className={`font-semibold leading-tight tracking-[-0.04em] ${compact ? "text-xl leading-none" : "text-3xl"}`}>{brand.name}</h3>
       </div>
     </div>
   );
@@ -49,7 +49,7 @@ const BrandPanel = ({ brand, compact = false, onOpen }: BrandPanelProps) => {
   const formats = [undefined, ...brand.categories];
 
   return (
-    <motion.article {...fadeUp} style={tint} className={`${panel} grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-8`}>
+    <motion.article {...fadeUp} style={tint} className={`${panel} grid gap-6 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-8`}>
       <div className="flex min-w-0 flex-col gap-5">
         {identity}
         {brand.categories.length > 1 && (
@@ -75,7 +75,7 @@ const BrandPanel = ({ brand, compact = false, onOpen }: BrandPanelProps) => {
           </div>
         )}
         <p className="mt-auto hidden lg:block">
-          <span className="block text-6xl font-semibold tabular-nums leading-none tracking-tighter">{total}</span>
+          <span className="block text-7xl font-medium tabular-nums leading-none tracking-tighter">{total}</span>
           <span className="mt-2 block text-sm text-muted-foreground">{t.portfolio.videosCount}</span>
         </p>
       </div>
@@ -88,6 +88,7 @@ const BrandPanel = ({ brand, compact = false, onOpen }: BrandPanelProps) => {
         }
         videos={shown}
         brandName={brand.name}
+        showCategory={brand.categories.length > 1}
         onOpen={onOpen}
       />
     </motion.article>

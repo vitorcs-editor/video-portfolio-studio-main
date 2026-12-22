@@ -8,42 +8,44 @@ interface ClientLogo {
   category: VideoCategory;
   /** Altura do logo, quando ele já traz o nome escrito (não repete ao lado). */
   wordmark?: string;
+  /** Arquivo com borda vazia em volta: amplia para igualar aos outros. */
+  zoom?: boolean;
 }
 
 const LOGOS: ClientLogo[] = [
-  { name: "1pra1.bet", logo: "/icons/1pra1.png", clientId: "1pra1_ads", category: "ads" },
   { name: "BB Seguros", logo: "/icons/bb-seguros.webp", clientId: "bb_seguros", category: "ads" },
-  { name: "Koin", logo: "/icons/koin-logo.png", clientId: "koin", category: "ads", wordmark: "h-8" },
-  { name: "Nestlé Professional", logo: "/icons/nestle-professional.webp", clientId: "nestle_professional", category: "social", wordmark: "h-12" },
-  { name: "Projeto Draft", logo: "/icons/draft-logo.png", clientId: "projeto_draft", category: "social", wordmark: "h-6" },
-  { name: "Cruzeiro Basquete", logo: "/icons/cruzeiro-basquete.webp", clientId: "cruzeiro_basquete", category: "social" },
+  { name: "Koin", logo: "/icons/koin-logo.png", clientId: "koin", category: "ads", wordmark: "h-9 lg:h-8 xl:h-10" },
+  { name: "Nestlé Professional", logo: "/icons/nestle-professional.webp", clientId: "nestle_professional", category: "social", wordmark: "h-12 lg:h-11 xl:h-14" },
+  { name: "1pra1.bet", logo: "/icons/1pra1.png", clientId: "1pra1_ads", category: "ads" },
   { name: "Group Phoenix", logo: "/icons/groupphoenix.png", clientId: "fenix_vsl", category: "vsl" },
+  { name: "Cruzeiro Basquete", logo: "/icons/cruzeiro-basquete.webp", clientId: "cruzeiro_basquete", category: "social", zoom: true },
+  { name: "Projeto Draft", logo: "/icons/draft-logo.png", clientId: "projeto_draft", category: "social", wordmark: "h-6 xl:h-7" },
 ];
 
 const selectClient = (logo: ClientLogo) =>
   window.dispatchEvent(new CustomEvent("selectClient", { detail: { category: logo.category, client: logo.clientId } }));
 
-// Faixa de logos de clientes rolando sem parar; clicar leva ao portfólio filtrado
+// Logos soltas em uma linha, todas visíveis; clicar leva aos vídeos daquela marca
 const Clients = () => {
   const { t } = useLang();
-  const track = [...LOGOS, ...LOGOS, ...LOGOS, ...LOGOS];
 
   return (
-    <section aria-label={t.hero.clients} className="relative pb-10 pt-8 sm:pb-14">
-      <p className="mb-7 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-        {t.about.clientsLabel}
-      </p>
-      <div className="group relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
-        <ul className="flex w-max animate-marquee items-center group-hover:[animation-play-state:paused]">
-          {track.map((logo, i) => (
-            <li key={i} aria-hidden={i >= LOGOS.length} className="px-7 sm:px-10">
+    <section aria-label={t.hero.clients} className="relative pt-10 sm:pt-12">
+      <div className="container">
+        <p className="text-center text-sm text-muted-foreground">{t.about.clientsLabel}</p>
+        <ul className="mx-auto mt-8 flex max-w-2xl flex-wrap items-center justify-center gap-x-9 gap-y-7 border-b border-white/10 pb-12 sm:gap-x-12 lg:max-w-none lg:flex-nowrap lg:justify-between lg:gap-x-4 lg:pb-14">
+          {LOGOS.map((logo) => (
+            <li key={logo.name}>
               <button
                 onClick={() => selectClient(logo)}
-                tabIndex={i >= LOGOS.length ? -1 : 0}
                 aria-label={logo.name}
-                className="flex h-14 items-center gap-3 text-xl font-semibold tracking-tight text-foreground opacity-90 transition-opacity hover:opacity-100"
+                className="flex h-14 items-center gap-2.5 whitespace-nowrap text-base font-semibold tracking-tight transition-opacity duration-300 hover:opacity-70 lg:text-[13px] xl:gap-3 xl:text-[17px]"
               >
-                <img src={logo.logo} alt="" className={`w-auto object-contain ${logo.wordmark ?? "h-10"}`} />
+                <img
+                  src={logo.logo}
+                  alt=""
+                  className={`w-auto object-contain ${logo.zoom ? "scale-[1.6]" : ""} ${logo.wordmark ?? "h-10 lg:h-8 xl:h-11"}`}
+                />
                 {!logo.wordmark && logo.name}
               </button>
             </li>

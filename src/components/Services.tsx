@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useLang } from "@/lib/lang";
 import SectionHeader from "./common/SectionHeader";
-import { stagger, item } from "./common/motion";
-import ServiceScene from "./ServiceScene";
+import { fadeUp, stagger, item } from "./common/motion";
+import ServiceCovers from "./ServiceCovers";
 
 const openBudget = () => window.dispatchEvent(new CustomEvent("openBudgetModal"));
 
@@ -18,7 +18,7 @@ const Services = () => {
   const { t } = useLang();
 
   return (
-    <section id="servicos" className="relative scroll-mt-24 py-20 sm:py-28">
+    <section id="servicos" className="relative scroll-mt-24 py-14 sm:py-20">
       <div className="container">
         <SectionHeader label={t.services.label} title={t.services.title} accent={t.services.titleAccent} />
 
@@ -35,11 +35,11 @@ const Services = () => {
                   className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   style={{ background: "radial-gradient(420px circle at var(--x) var(--y), hsl(var(--primary) / 0.12), transparent 60%)" }}
                 />
-                <ServiceScene index={i} />
+                <ServiceCovers index={i} />
                 <span className="relative flex flex-1 flex-col px-4 pb-4 pt-6 sm:px-5">
                   <span className="flex items-center justify-between gap-3">
                     <span className="font-mono text-xs text-primary">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="truncate font-mono text-[10px] uppercase tracking-wider text-muted-foreground">{service.formats}</span>
+                    <span className="truncate text-xs text-muted-foreground">{service.formats}</span>
                   </span>
                   <h3 className="mt-3 text-2xl font-semibold tracking-[-0.03em] sm:text-[1.7rem]">{service.title}</h3>
                   <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted-foreground">{service.desc}</p>
@@ -52,6 +52,19 @@ const Services = () => {
             </motion.li>
           ))}
         </motion.ul>
+
+        {/* Como eu trabalho */}
+        <motion.ol {...fadeUp} aria-label={t.about.processLabel} className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {t.about.process.map((step, i) => (
+            <li key={step.title} className="border-t border-white/15 pt-5">
+              <span className="flex items-baseline gap-3 text-lg font-semibold tracking-tight">
+                <span className="text-primary">{i + 1}</span>
+                {step.title}
+              </span>
+              <span className="mt-1.5 block text-sm leading-relaxed text-muted-foreground">{step.desc}</span>
+            </li>
+          ))}
+        </motion.ol>
       </div>
     </section>
   );

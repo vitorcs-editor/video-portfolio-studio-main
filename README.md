@@ -51,4 +51,4 @@ O formulário não salva dados: ele monta uma mensagem e abre uma conversa no Wh
 
 ### Imagem de compartilhamento
 
-`public/og-image.png` é a imagem exibida ao compartilhar o link. O modelo dela fica em `design/og-image.html`: abra no navegador e capture a área de 1200×630.
+`public/og-image.png` é a imagem exibida ao compartilhar o link. O modelo dela fica em `design/og-image.html`: abra no navegador e capture a área de 1200×630. Ao trocar a imagem, aumente o número em `og-image.png?v=2` (`index.html` e `src/pages/Index.tsx`), porque o WhatsApp e o LinkedIn guardam a versão antiga pelo endereço.

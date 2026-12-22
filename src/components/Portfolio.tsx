@@ -5,7 +5,6 @@ import { useLang } from "@/lib/lang";
 import { brands, clientById, driveEmbed, type Video, type VideoCategory } from "@/data/portfolio";
 import BrandPanel from "./BrandPanel";
 import VideoModal from "./VideoModal";
-import SectionHeader from "./common/SectionHeader";
 import { fadeUp } from "./common/motion";
 
 // Marcas com até este número de vídeos dividem a mesma linha
@@ -45,16 +44,12 @@ const Portfolio = () => {
   ];
 
   return (
-    <section id="portfolio" className="relative scroll-mt-24 py-20 sm:py-28">
+    <section id="portfolio" className="relative scroll-mt-24 py-14 sm:py-20">
       <div className="container">
-        <SectionHeader
-          align="center"
-          size="xl"
-          label={t.portfolio.label}
-          title={t.portfolio.title}
-          accent={t.portfolio.titleAccent}
-          description={t.portfolio.description}
-        />
+        <motion.h2 {...fadeUp} className="heading-xl mb-12 text-center font-bold uppercase sm:mb-16">
+          {t.portfolio.title}
+          <span className="text-gradient block">{t.portfolio.titleAccent}</span>
+        </motion.h2>
 
         <div className="-mx-5 mb-6 flex overflow-x-auto px-5 scrollbar-hide sm:mx-0 sm:px-0">
           <div role="group" aria-label={t.portfolio.filterLabel} className="glass mx-auto flex w-max shrink-0 gap-1 rounded-full p-1.5">

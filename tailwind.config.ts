@@ -9,7 +9,7 @@ export default {
       center: true,
       padding: { DEFAULT: "1.25rem", sm: "2rem", lg: "3rem" },
       // O padding responsivo só vale para telas listadas aqui
-      screens: { sm: "640px", md: "768px", lg: "1024px", xl: "1280px", "2xl": "1440px" },
+      screens: { sm: "640px", md: "768px", lg: "1024px", xl: "1280px", "2xl": "1336px" },
     },
     screens: {
       xs: "400px",
@@ -54,17 +54,12 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
         drift: {
           "0%": { transform: "translate(0, 0) scale(1)" },
           "100%": { transform: "translate(6vw, 8vh) scale(1.15)" },
         },
       },
       animation: {
-        marquee: "marquee 60s linear infinite",
         drift: "drift 18s ease-in-out infinite alternate",
       },
     },
